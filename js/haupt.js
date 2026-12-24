@@ -33,7 +33,8 @@ let markeX = 0;              // Marke der weitesten Strecke, je Runde fest
 // und sagt, was zu tun ist, bis man den Rhythmus aus Halten und Loslassen kennt.
 const LEHR_METER = 45;
 const hilfeAus = new URLSearchParams(location.search).has('ohnehilfe');
-const brauchtEinfuehrung = () => !hilfeAus && stand.besteMeter < LEHR_METER && stand.runden < 4;
+// Sie bleibt an, bis man einmal über die Lehrstrecke hinausgekommen ist (egal wie viele Versuche).
+const brauchtEinfuehrung = () => !hilfeAus && stand.besteMeter < LEHR_METER;
 let lehrRunde = brauchtEinfuehrung();
 let lehrStopp = '';
 let gemerkterDruck = false;  // Druck während der kurzen Sperre nach dem Ende
