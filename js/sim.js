@@ -184,7 +184,7 @@ function loslassen(w) {
 // Ein ganz kurzer Tipp gleich nach dem Start soll niemanden abstürzen lassen:
 // solange noch nichts passiert ist, geht es zurück ins Warten am ersten Lampion.
 export function zurueckInsWarten(w) {
-  if (w.tot || !w.gestartet || w.hakenZahl > 0 || w.zeit - w.startZeit > 0.35 || !w.haken) return false;
+  if (w.tot || !w.gestartet || w.hakenZahl > 0 || w.zeit - w.startZeit > 0.5 || !w.haken) return false;
   w.gestartet = false;
   w.halten = false;
   return true;

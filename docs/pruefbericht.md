@@ -89,3 +89,25 @@ Stand: 24.12.2026. Geprüft wurde im echten Chrome (über Playwright, ohne Fenst
 - Echter Wechsel in eine andere App und zurück, eingehender Anruf.
 - Kerbe, runde Ecken und Gestenleiste am Bildschirmrand.
 - Safari auf dem iPhone überhaupt (geprüft wurde nur Chrome).
+
+## Nachprüfung (Runde 2, frischer Prüf-Agent)
+
+Alle elf Befunde aus Runde 1 wurden erneut im Browser geprüft:
+
+- **Behoben:** «Neuer Rekord!» und «100 m» nie abgeschnitten (320 und 390 px breit); lange Punktzahlen (bis 1'234'504) passen in die Endkarte,
+  auch bei 130 % Schrift; Hinweise in allen drei Stimmungen lesbar; Schwebetexte im Querformat lesbar; Leertaste und Fokus;
+  Punktzahl oben = Punktzahl auf der Karte; Spur, Mondsichel, Pfeile, Zielring; Konsole fehlerfrei.
+- **Tiefe Klette:** In 24 Browser-Runden kein einziger Tod an einer tiefen Klette und keiner im Wasser; in 400 Logik-Runden 3 von 400.
+- **Kurzer Tipp:** Tipps bis 340 ms stürzen nicht mehr ab. Tipps von 360–450 ms stürzten noch ab → Grenze danach von 0,35 s auf 0,5 s erhöht.
+- **Teilweise:** Auf dem Titelbild kreuzt der Untertitel weiterhin Lampion und Faden; im Handy-Querformat (640×360) steht der Mond
+  dicht am Titel. Alles bleibt lesbar; so gelassen.
+
+Neue, geringe Befunde (nicht behoben, weil rein optisch und selten):
+- Zwei Schwebetexte können kurz übereinander liegen (z. B. «Perlenkette +5» auf «Neuer Rekord!»).
+- Der Mond wandert zeitweise hinter die Anzeige «Bestleistung».
+- Die Leuchtspur zeigt leichte Breitenstufen.
+- Nach einem kurzen Fehl-Tipp steht im Wartezustand schon die Punktzahl 1.
+
+Vom Nachprüfer nicht geprüft: echte Handys, Ton, «Bewegung reduzieren» (in Runde 1 geprüft), Randpfeil.
+Die geführte Einführung hat er einmal durchgespielt (15 Anweisungen, Spielzeit steht dabei still, danach 52 m);
+die automatische Browserprüfung spielt sie bei jedem Lauf durch.
