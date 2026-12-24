@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<title>Drei Spielideen</title>
+<style>
+  html,body{margin:0;background:#15122b;font-family:"Segoe UI",system-ui,sans-serif;color:#fff}
+  .blatt{width:600px;height:1100px;display:none;flex-direction:column;align-items:center;padding:28px 0 0;box-sizing:border-box}
+  .blatt.an{display:flex}
+  h1{font:700 34px/1.1 Georgia,serif;margin:0 0 6px}
+  p{margin:0 40px 18px;font-size:19px;line-height:1.35;text-align:center;color:#d9d3f0}
+  .handy{width:400px;height:820px;border-radius:44px;border:10px solid #05040c;overflow:hidden;box-shadow:0 20px 60px #0009}
+  svg{display:block;width:100%;height:100%}
+  .marke{font-size:17px;color:#ffd27a;margin-top:14px}
+</style>
+<body>
+
+<!-- 1 Fadenlicht -->
+<div class="blatt" id="b1">
+  <h1>1 · Fadenlicht</h1>
+  <p>Halten: das Glühwürmchen spannt einen Lichtfaden zum nächsten Lampion und schwingt. Loslassen: es fliegt weiter. Nicht ins Wasser fallen!</p>
+  <div class="handy"><svg viewBox="0 0 400 820">
+    <defs>
+      <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1a1747"/><stop offset=".55" stop-color="#5b2c66"/><stop offset=".8" stop-color="#c9605a"/><stop offset="1" stop-color="#f4a95c"/>
+      </linearGradient>
+      <radialGradient id="gl"><stop offset="0" stop-color="#fff3b0"/><stop offset=".4" stop-color="#ffc857" stop-opacity=".7"/><stop offset="1" stop-color="#ffc857" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gw"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#c8ff8a"/><stop offset="1" stop-color="#9dff5c" stop-opacity="0"/></radialGradient>
+      <linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a63"/><stop offset="1" stop-color="#17143a"/></linearGradient>
+    </defs>
+    <rect width="400" height="820" fill="url(#h1)"/>
+    <g fill="#fff"><circle cx="40" cy="60" r="1.6"/><circle cx="120" cy="130" r="1.2"/><circle cx="200" cy="40" r="1.8"/><circle cx="330" cy="150" r="1.3"/><circle cx="280" cy="70" r="1.1"/><circle cx="70" cy="210" r="1.2"/><circle cx="370" cy="250" r="1.5"/><circle cx="160" cy="260" r="1"/></g>
+    <circle cx="320" cy="96" r="30" fill="#fff1cf"/><circle cx="332" cy="88" r="27" fill="#211a50"/>
+    <path d="M0 640 Q60 560 130 610 T260 590 T400 620 V820 H0Z" fill="#3a1f55"/>
+    <path d="M0 680 Q80 630 170 665 T330 650 T400 670 V820 H0Z" fill="#26163f"/>
+    <rect y="720" width="400" height="100" fill="url(#w1)"/>
+    <path d="M0 720 Q25 714 50 720 T100 720 T150 720 T200 720 T250 720 T300 720 T350 720 T400 720" stroke="#f7b77a" stroke-width="2" fill="none" opacity=".7"/>
+    <!-- Lampions -->
+    <g stroke="#0c0a22" stroke-width="2"><line x1="70" y1="0" x2="70" y2="230"/><line x1="235" y1="0" x2="235" y2="170"/><line x1="380" y1="0" x2="380" y2="270"/></g>
+    <g>
+      <circle cx="70" cy="248" r="60" fill="url(#gl)"/><ellipse cx="70" cy="248" rx="17" ry="21" fill="#ffcf6b"/><rect x="62" y="225" width="16" height="5" fill="#7a3b2e"/>
+      <circle cx="235" cy="188" r="74" fill="url(#gl)"/><ellipse cx="235" cy="188" rx="17" ry="21" fill="#ffe08f"/><rect x="227" y="165" width="16" height="5" fill="#7a3b2e"/>
+      <circle cx="235" cy="188" r="34" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 7" opacity=".8"/>
+      <circle cx="380" cy="288" r="60" fill="url(#gl)"/><ellipse cx="380" cy="288" rx="17" ry="21" fill="#ffcf6b"/>
+    </g>
+    <!-- Faden + Spur -->
+    <path d="M70 420 Q95 500 150 470" stroke="#c8ff8a" stroke-width="5" fill="none" opacity=".35" stroke-linecap="round"/>
+    <line x1="235" y1="188" x2="150" y2="470" stroke="#eaffc9" stroke-width="2.5"/>
+    <circle cx="150" cy="470" r="34" fill="url(#gw)"/><circle cx="150" cy="470" r="8" fill="#fff"/>
+    <!-- Perlen -->
+    <g fill="#9ff3ff"><circle cx="255" cy="430" r="6"/><circle cx="285" cy="395" r="6"/><circle cx="315" cy="378" r="6"/><circle cx="345" cy="382" r="6"/></g>
+    <text x="24" y="52" font-family="Georgia,serif" font-weight="700" font-size="40" fill="#fff">128</text>
+    <text x="26" y="76" font-size="15" fill="#e9d9ff">Bestleistung 342</text>
+    <circle cx="356" cy="44" r="18" fill="#ffffff22"/><path d="M348 40h5l6-5v18l-6-5h-5z" fill="#fff"/>
+  </svg></div>
+  <div class="marke">Meine Wahl – ein Finger, kurze Runden, sieht am schönsten aus</div>
+</div>
+
+<!-- 2 Hochstapler -->
+<div class="blatt" id="b2">
+  <h1>2 · Hochstapler</h1>
+  <p>Stockwerke gleiten hin und her, ein Tipp setzt sie ab. Was übersteht, bricht ab – je genauer, desto höher wird das schiefe Haus.</p>
+  <div class="handy"><svg viewBox="0 0 400 820">
+    <defs><linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3e8"/><stop offset="1" stop-color="#fde9c9"/></linearGradient></defs>
+    <rect width="400" height="820" fill="url(#h2)"/>
+    <g fill="#fff" opacity=".9"><ellipse cx="80" cy="150" rx="50" ry="18"/><ellipse cx="115" cy="138" rx="34" ry="18"/><ellipse cx="320" cy="260" rx="46" ry="16"/></g>
+    <rect y="760" width="400" height="60" fill="#5b8c5a"/>
+    <g stroke="#2b2440" stroke-width="3">
+      <rect x="110" y="690" width="180" height="70" fill="#e4572e"/>
+      <rect x="118" y="620" width="172" height="70" fill="#f3a712"/>
+      <rect x="118" y="550" width="160" height="70" fill="#a8c256"/>
+      <rect x="130" y="480" width="148" height="70" fill="#4aa3a2"/>
+      <rect x="130" y="410" width="140" height="70" fill="#e4572e"/>
+      <rect x="40" y="300" width="140" height="70" fill="#f3a712"/>
+    </g>
+    <g fill="#fff8e7" stroke="#2b2440" stroke-width="2.5">
+      <rect x="135" y="708" width="26" height="34"/><rect x="238" y="708" width="26" height="34"/>
+      <rect x="140" y="638" width="26" height="34"/><rect x="240" y="638" width="26" height="34"/>
+      <rect x="140" y="568" width="26" height="34"/><rect x="232" y="568" width="26" height="34"/>
+      <rect x="150" y="498" width="26" height="34"/><rect x="232" y="498" width="26" height="34"/>
+      <rect x="150" y="428" width="26" height="34"/><rect x="226" y="428" width="26" height="34"/>
+      <rect x="60" y="318" width="26" height="34"/><rect x="134" y="318" width="26" height="34"/>
+    </g>
+    <path d="M200 335h70m-14-10 14 10-14 10" stroke="#2b2440" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="296" y="560" width="22" height="50" fill="#a8c256" stroke="#2b2440" stroke-width="3" transform="rotate(24 307 585)"/>
+    <text x="200" y="110" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="64" fill="#2b2440">5</text>
+    <text x="200" y="140" text-anchor="middle" font-size="16" fill="#2b2440">Bestleistung 23</text>
+  </svg></div>
+</div>
+
+<!-- 3 Farbweiche -->
+<div class="blatt" id="b3">
+  <h1>3 · Farbweiche</h1>
+  <p>Bunte Murmeln rollen herab. Tippe links oder rechts, um die Weiche zu stellen, damit jede im Becher ihrer Farbe landet – es wird immer schneller.</p>
+  <div class="handy"><svg viewBox="0 0 400 820">
+    <rect width="400" height="820" fill="#f6efe2"/>
+    <g fill="none" stroke="#3b3355" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M200 0 V380"/><path d="M200 380 L90 560 V640"/><path d="M200 380 L310 560 V640" opacity=".35"/>
+    </g>
+    <g fill="none" stroke="#f6efe2" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M200 0 V380"/><path d="M200 380 L90 560 V640"/><path d="M200 380 L310 560 V640"/>
+    </g>
+    <circle cx="200" cy="380" r="20" fill="#3b3355"/><path d="M200 380 L160 446" stroke="#ffb400" stroke-width="10" stroke-linecap="round"/>
+    <g stroke="#3b3355" stroke-width="3">
+      <circle cx="200" cy="90" r="17" fill="#ef476f"/><circle cx="200" cy="210" r="17" fill="#118ab2"/><circle cx="200" cy="315" r="17" fill="#ef476f"/><circle cx="128" cy="498" r="17" fill="#118ab2"/>
+    </g>
+    <g stroke="#3b3355" stroke-width="4">
+      <path d="M40 640 h100 l-12 110 h-76z" fill="#118ab2"/><path d="M260 640 h100 l-12 110 h-76z" fill="#ef476f"/>
+    </g>
+    <text x="90" y="712" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">12</text>
+    <text x="310" y="712" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">9</text>
+    <text x="30" y="60" font-family="Georgia,serif" font-weight="700" font-size="40" fill="#3b3355">21</text>
+    <text x="370" y="52" text-anchor="end" font-size="26" fill="#ef476f">♥ ♥ ♡</text>
+  </svg></div>
+</div>
+
+<script>
+  const i = new URLSearchParams(location.search).get('i') || '1';
+  document.getElementById('b' + i).classList.add('an');
+</script>
+</body>
+</html>

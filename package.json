@@ -1,0 +1,15 @@
+{
+  "name": "fadenlicht",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fadenlicht – kleines Handy-Spiel: als Glühwürmchen von Lampion zu Lampion schwingen.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test/simtest.mjs",
+    "test:browser": "node test/browsertest.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
