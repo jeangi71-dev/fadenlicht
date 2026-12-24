@@ -3,7 +3,9 @@
 import { chromium } from 'playwright-core';
 import { mkdirSync } from 'node:fs';
 
-const ADRESSE = process.env.ADRESSE || 'http://127.0.0.1:5180/';
+const GRUND = process.env.ADRESSE || 'http://127.0.0.1:5180/';
+// Die meisten Prüfungen laufen ohne die geführte Einführung; sie wird am Schluss eigens geprüft.
+const ADRESSE = GRUND + '?ohnehilfe';
 const BILDER = new URL('./bilder/', import.meta.url);
 mkdirSync(BILDER, { recursive: true });
 const bild = (name) => ({ path: new URL(name + '.png', BILDER).pathname.replace(/^\/(\w:)/, '$1') });
@@ -143,6 +145,44 @@ await seite.waitForTimeout(400);
 await seite.screenshot(bild('8-klein'));
 const ragtRaus = await seite.evaluate(() => document.documentElement.scrollWidth > innerWidth || [...document.querySelectorAll('#titel *')].some((n) => { const r = n.getBoundingClientRect(); return r.right > innerWidth + 1 || r.left < -1; }));
 pruefe(!ragtRaus, 'Auf 320 px Breite ragt nichts über den Rand');
+
+// 8. Geführte Einführung: ein Neuling, der nur den Anweisungen folgt, kommt sicher über die ersten Meter
+{
+  const neu = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
+  const s = await neu.newPage();
+  s.on('pageerror', (e) => meldungen.push(String(e)));
+  await s.goto(GRUND);
+  await s.waitForTimeout(600);
+  const e2 = await s.evaluate(async () => {
+    const sim = await import('./js/sim.js');
+    const f = window.__fadenlicht;
+    const sende = (art) => document.getElementById('bild').dispatchEvent(new PointerEvent(art, { pointerId: 5, pointerType: 'touch', bubbles: true }));
+    const warte = (ms) => new Promise((r) => setTimeout(r, ms));
+    let unten = true, stopps = 0, standStill = true;
+    sende('pointerdown');
+    const beginn = performance.now();
+    while (performance.now() - beginn < 40000 && f.zustand() === 'spiel' && sim.meter(f.welt()) < 45) {
+      const text = f.lehrStopp();
+      if (text) {
+        stopps++;
+        const z = f.welt().zeit;
+        await warte(450); // der Neuling liest und reagiert langsam
+        if (f.welt().zeit !== z) standStill = false;
+        const soll = text.includes('halten');
+        if (soll !== unten) { unten = soll; sende(soll ? 'pointerdown' : 'pointerup'); }
+        await warte(60); // dem Spiel Zeit für das nächste Bild geben
+      }
+      await warte(16);
+    }
+    return { meter: sim.meter(f.welt()), zustand: f.zustand(), stopps, standStill, hinweis: document.getElementById('hinweis').textContent };
+  });
+  console.log(`info Einführung: ${e2.meter} m, ${e2.stopps} Anweisungen, Zustand ${e2.zustand}`);
+  pruefe(e2.stopps >= 4, 'Die Einführung gibt Anweisungen («Jetzt loslassen!», «Jetzt Finger auflegen und halten!»)');
+  pruefe(e2.standStill, 'Während einer Anweisung steht das Spiel still');
+  pruefe(e2.meter >= 45 && e2.zustand === 'spiel', `Ein Neuling, der nur den Anweisungen folgt, kommt ohne Absturz durch die Einführung (${e2.meter} m)`);
+  await s.screenshot(bild('10-einfuehrung'));
+  await neu.close();
+}
 
 pruefe(meldungen.length === 0, 'Keine Fehlermeldungen im Browser' + (meldungen.length ? ': ' + meldungen.join(' | ') : ''));
 pruefe(fehlgeladen.length === 0, 'Alle Dateien werden geladen' + (fehlgeladen.length ? ': ' + fehlgeladen.join(', ') : ''));

@@ -126,6 +126,15 @@ button:focus-visible { outline: 3px solid var(--gluehen); outline-offset: 3px; }
   transition: opacity 0.2s;
 }
 #hinweis:empty { display: none; }
+#hinweis.laut {
+  font-size: 1.55rem;
+  padding: 14px 24px;
+  background: rgba(20, 14, 52, 0.86);
+  color: var(--lampion);
+  box-shadow: 0 0 0 3px var(--lampion), 0 10px 40px rgba(5, 3, 20, 0.6);
+  animation: rufen 0.9s ease-in-out infinite;
+}
+@keyframes rufen { 50% { transform: translateX(-50%) scale(1.06); } }
 #hinweis.sichtbar { opacity: 1; }
 
 /* Ebenen über dem Spielfeld */
@@ -240,7 +249,7 @@ button:focus-visible { outline: 3px solid var(--gluehen); outline-offset: 3px; }
 .klein { margin-top: 12px !important; font-size: 0.9rem; color: #bfb1e0; }
 
 @media (prefers-reduced-motion: reduce) {
-  #titel .los, .karte { animation: none; }
+  #titel .los, .karte, #hinweis.laut { animation: none; }
   #titel { transition: none; }
 }
 

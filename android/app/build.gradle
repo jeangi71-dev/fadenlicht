@@ -1,0 +1,36 @@
+plugins { id 'com.android.application' }
+
+// Das Spiel selbst liegt eine Ebene höher (index.html, stil.css, js, schrift) und wird bei jedem Bau
+// in die App kopiert – es gibt also nur einen Spielstand für Web und Android.
+def webOut = layout.buildDirectory.dir('generated/web')
+tasks.register('copyWeb', Sync) {
+    from(rootProject.file('..')) {
+        include 'index.html', 'stil.css', 'manifest.json', 'icon.svg', 'icon-*.png', 'js/**', 'schrift/*.woff2'
+    }
+    into webOut
+}
+
+android {
+    namespace 'ch.fadenlicht.app'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'ch.fadenlicht.app'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    sourceSets { main { assets.srcDirs += webOut } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+}
+
+tasks.named('preBuild') { dependsOn 'copyWeb' }

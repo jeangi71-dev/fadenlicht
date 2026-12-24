@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nacht">#1A1747</color>
+    <style name="Theme.Fadenlicht" parent="android:Theme.DeviceDefault.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/nacht</item>
+        <item name="android:statusBarColor">@color/nacht</item>
+        <item name="android:navigationBarColor">@color/nacht</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>

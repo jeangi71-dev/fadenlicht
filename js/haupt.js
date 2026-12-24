@@ -1,5 +1,5 @@
 // Fadenlicht – Ablauf, Bedienung, Anzeige.
-import { neueWelt, schritt, setzeHalten, zurueckInsWarten, meter, punkte, SCHRITT, EINHEIT_PRO_METER } from './sim.js';
+import { neueWelt, schritt, setzeHalten, zurueckInsWarten, selbstspieler, zielLampion, inReichweite, meter, punkte, SCHRITT, EINHEIT_PRO_METER } from './sim.js';
 import { erstelleBild } from './zeichnen.js';
 import * as ton from './ton.js';
 
@@ -29,6 +29,13 @@ setzeZustand('titel');
 let rekordGefeiert = false;
 let endeSeit = 0;
 let markeX = 0;              // Marke der weitesten Strecke, je Runde fest
+// Geführte Einführung: In den ersten Runden bleibt das Spiel im richtigen Moment stehen
+// und sagt, was zu tun ist, bis man den Rhythmus aus Halten und Loslassen kennt.
+const LEHR_METER = 45;
+const hilfeAus = new URLSearchParams(location.search).has('ohnehilfe');
+const brauchtEinfuehrung = () => !hilfeAus && stand.besteMeter < LEHR_METER && stand.runden < 4;
+let lehrRunde = brauchtEinfuehrung();
+let lehrStopp = '';
 let gemerkterDruck = false;  // Druck während der kurzen Sperre nach dem Ende
 let einfrieren = 0;          // ganz kurzer Stillstand beim Aufprall
 let uhr = 0;
@@ -65,6 +72,8 @@ setzeMarke();
 
 function neueRunde(sofortHalten) {
   welt = neueWelt();
+  lehrRunde = brauchtEinfuehrung();
+  lehrStopp = '';
   setzeMarke();
   zeigeBest();
   vorX = sp.x = welt.px; vorY = sp.y = welt.py;
@@ -169,7 +178,8 @@ function neueRundeAusTitel() {
 function los() {
   if (zustand !== 'spiel' || finger.size > 0 || tasteUnten) return;
   // Kurzer Tipp gleich nach dem Start: nicht abstürzen lassen, sondern aufs Halten warten.
-  if (zurueckInsWarten(welt)) return;
+  // (Nicht, wenn die Einführung gerade «Jetzt loslassen!» verlangt hat.)
+  if (!lehrStopp && zurueckInsWarten(welt)) return;
   setzeHalten(welt, false);
 }
 
@@ -253,7 +263,15 @@ function bildlauf(jetzt) {
   if (zustand === 'pause' || zustand === 'bereit') dt = 0;
   uhr += dt;
 
-  rest += dt;
+  // Einführung: steht das Glühwürmchen an einer Stelle, an der man handeln muss, wartet das Spiel.
+  lehrStopp = '';
+  if (lehrRunde && zustand === 'spiel' && welt.gestartet && !welt.tot && meter(welt) < LEHR_METER) {
+    const soll = selbstspieler(welt);
+    if (!soll && welt.halten) lehrStopp = 'Jetzt loslassen!';
+    else if (soll && !welt.halten && inReichweite(welt, zielLampion(welt))) lehrStopp = 'Jetzt Finger auflegen und halten!';
+  }
+
+  if (!lehrStopp) rest += dt;
   while (rest >= SCHRITT) {
     vorX = welt.px; vorY = welt.py;
     schritt(welt);
@@ -284,8 +302,14 @@ function bildlauf(jetzt) {
       ton.klangRekord();
     }
     // Hinweise nur in den ersten Runden und auf den ersten Metern
-    if (!welt.gestartet) hinweis('Tippe und halte');
-    else if (stand.runden < 3 && meter(welt) < 25) {
+    el('hinweis').classList.toggle('laut', !!lehrStopp);
+    if (!welt.gestartet) hinweis('Finger auflegen und halten');
+    else if (lehrStopp) hinweis(lehrStopp);
+    else if (lehrRunde && meter(welt) < LEHR_METER) {
+      hinweis(welt.haken ? 'Halten … du schwingst' : welt.halten ? 'Weiter halten …' : 'Du fliegst …');
+    } else if (lehrRunde && meter(welt) < LEHR_METER + 25) {
+      hinweis('Sehr gut! Jetzt allein weiter');
+    } else if (!hilfeAus && stand.runden < 3 && meter(welt) < 25) {
       hinweis(welt.haken ? 'Loslassen: fliegen' : welt.halten ? 'Zu weit weg – weiter halten' : 'Halten: Faden spannen');
     } else hinweis('');
   }
@@ -304,9 +328,15 @@ function bildlauf(jetzt) {
 }
 requestAnimationFrame(bildlauf);
 
-if ('serviceWorker' in navigator && location.protocol === 'https:') {
+// In der Android-App liegen alle Dateien schon auf dem Gerät, dort braucht es keinen Offline-Helfer.
+const inApp = navigator.userAgent.includes('FadenlichtApp');
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !inApp) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
-// Nur für Prüfungen in der Entwicklung
-window.__fadenlicht = { welt: () => welt, zustand: () => zustand, stand };
+// Für Prüfungen in der Entwicklung und für die Android-Hülle (Zurück-Taste, Wechsel in den Hintergrund)
+window.__fadenlicht = {
+  welt: () => welt, zustand: () => zustand, stand, lehrStopp: () => lehrStopp,
+  hintergrund() { if (zustand === 'spiel' && welt.gestartet) pausiere(); else ton.tonPause(true); },
+  zurueck() { if (zustand === 'spiel' && welt.gestartet) { pausiere(); return 'stay'; } return 'exit'; },
+};

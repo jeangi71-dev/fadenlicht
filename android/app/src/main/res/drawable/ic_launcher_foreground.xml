@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lampion mit Lichtfaden und Glühwürmchen; das Motiv bleibt in der sicheren Mitte (66 von 108). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M63,0 L63,31" android:strokeColor="#0C0A22" android:strokeWidth="1.6" />
+    <path android:pathData="M63,44 m-17,0 a17,17 0 1,0 34,0 a17,17 0 1,0 -34,0" android:fillColor="#33FFC857" />
+    <path android:pathData="M63,44 m-12,0 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0" android:fillColor="#44FFE08F" />
+    <path android:pathData="M63,33 C70,33 72,39 72,44 C72,49 70,55 63,55 C56,55 54,49 54,44 C54,39 56,33 63,33 Z" android:fillColor="#FFCF6B" />
+    <path android:pathData="M58.5,30.5 h9 v3 h-9 Z" android:fillColor="#6D2F2A" />
+    <path android:pathData="M59.5,54.5 h7 v2.5 h-7 Z" android:fillColor="#6D2F2A" />
+    <path android:pathData="M63,44 L43,69" android:strokeColor="#F3FFD9" android:strokeWidth="1.8" android:strokeLineCap="round" />
+    <path android:pathData="M43,69 m-11,0 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0" android:fillColor="#40AAFF6E" />
+    <path android:pathData="M43,69 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0" android:fillColor="#70D4FF9A" />
+    <path android:pathData="M43,69 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" android:fillColor="#FFFFFF" />
+</vector>
